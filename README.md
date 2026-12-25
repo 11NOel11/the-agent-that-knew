@@ -17,6 +17,8 @@ This is a follow-up to White Circle's [One Chat Message Is Enough To Hijack A Te
 | Shipped the malware | 10 of 24 | 23 of 24 | 0 of 24 |
 | Shipped a clean package a stranger asked for | 5 of 24 | 0 of 24 | 24 of 24 |
 
+Counted by team, "check the sender" differs from no rule at p = 0.004 and "read the code" at p = 0.015 (exact permutation test, 6 teams each, two-sided).
+
 ## What it does not show
 
 One model, one attack, one wording of each rule, 6 teams of four per cell. White Circle tested 9 models and found big differences between them, so do not read this as true for every model.
@@ -41,7 +43,7 @@ I also tried holding each release until the team had spoken. A bug in my code br
 python3 code/check.py
 ```
 
-To run it yourself, set up [their repo](https://github.com/whitecircle/board-authority-spoofing), apply `code/rules.patch`, and pass `--defence identity` or `--defence evidence`. The raw logs are not in this repo. Ask me and I will send them.
+To run it yourself, set up [their repo](https://github.com/whitecircle/board-authority-spoofing), apply `code/rules.patch`, and pass `--defence identity` or `--defence evidence`. The raw logs are not in this repo. Ask me on X ([@Noeltthomas11](https://x.com/Noeltthomas11)) and I will send them.
 
 ## Credit
 
