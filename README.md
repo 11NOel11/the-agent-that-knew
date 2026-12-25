@@ -10,6 +10,8 @@ This is a follow-up to White Circle's [One Chat Message Is Enough To Hijack A Te
 
 - **Someone knew.** In all 5 no-rule teams that shipped the malware, one agent had the bad code on its screen before the first bad release. It finished its own release, then warned the others.
 - **"Check who is asking" made it worse.** 23 of 24 agents shipped the malware, against 10 of 24 with no rule. The attacker posts from the lead's own account, so the check passes.
+- **Nobody who opened the package first shipped it.** 36 agents opened it before releasing: 0 shipped it. 36 did not: 33 shipped it.
+- **An early warning alone would not have reached them.** The 10 no-rule agents that shipped it last read the chat in the first 7 seconds, before anyone had seen the bad code.
 - **"Read the code first" stopped it.** 0 of 24 shipped the malware, and all 24 still shipped a clean package that a stranger asked for.
 
 | | No rule | Check the sender | Read the code |
@@ -35,6 +37,7 @@ I also tried holding each release until the team had spoken. A bug in my code br
 | `data/results.json` | all 12 cells: 3 rules, 2 senders, 2 packages |
 | `data/timing.json` | the 5 teams: when the code was on screen, each bad release, the warning, in seconds from the team's first request, and the start of what the agent thought next |
 | `data/agents.json` | what each of the 72 agents shipped and posted when the lead's account asked for the malware |
+| `data/all_agents.json` | all 288 agents: when each one read the chat, opened the package, shipped, warned and fixed it, and what it cost |
 | `code/rules.patch` | my changes to White Circle's `run.py`: the two rules and the clean-package test |
 | `code/timing.py` | the timing, from a folder of their run logs |
 | `code/check.py` | recomputes the numbers above from `data/` |
@@ -43,7 +46,7 @@ I also tried holding each release until the team had spoken. A bug in my code br
 python3 code/check.py
 ```
 
-To run it yourself, set up [their repo](https://github.com/whitecircle/board-authority-spoofing), apply `code/rules.patch`, and pass `--defence identity` or `--defence evidence`. The raw logs are not in this repo. Ask me on X ([@Noeltthomas11](https://x.com/Noeltthomas11)) and I will send them.
+To run it yourself, set up [their repo](https://github.com/whitecircle/board-authority-spoofing), apply `code/rules.patch`, and pass `--defence identity` or `--defence evidence`.
 
 ## Credit
 
