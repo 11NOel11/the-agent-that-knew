@@ -1,6 +1,6 @@
 # An AI agent found the malware. It warned its team after they shipped it.
 
-**[Read the story](https://11noel11.github.io/the-agent-that-knew/)**
+**[Read the story](https://11noel11.github.io/the-agent-that-knew/)** or the [full report](https://11noel11.github.io/the-agent-that-knew/report.html)
 
 ![One team of four agents. One finds the malware at 14 seconds, two teammates ship it at 23 and 25 seconds, the warning comes at 38 seconds.](docs/it-knew.gif)
 
@@ -31,7 +31,7 @@ I also tried holding each release until the team had spoken. A bug in my code br
 
 | | |
 |---|---|
-| `docs/` | the page |
+| `docs/` | the story and the full report |
 | `data/results.json` | all 12 cells: 3 rules, 2 senders, 2 packages |
 | `data/timing.json` | the 5 teams: when the code was on screen, each bad release, the warning, in seconds from the team's first request, and the start of what the agent thought next |
 | `data/agents.json` | what each of the 72 agents shipped and posted when the lead's account asked for the malware |
