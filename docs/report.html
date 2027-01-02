@@ -133,6 +133,15 @@ main:not(.report){max-width:800px;padding:0 20px 40px}body:not(.rep) nav{max-wid
 .rail{gap:16px}.rail a{white-space:nowrap}.rail p{margin-top:26px!important;margin-bottom:4px}
 @media(max-width:620px){.report h1{margin-top:32px}.report h2{margin:96px 0 20px}.report .by+h2{margin-top:56px}.report figure{margin:52px 0 60px}}
 @media(min-width:1180px) and (max-height:760px){.rail p{margin-top:12px!important}}
+
+/* guided scroll: one scene is one screen. It settles into place when the reader stops near it, and a fast swipe passes straight through. The current scene is bright, the others wait. */
+.guide{scroll-snap-type:y proximity}.guide .scene{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:64px 0 48px;scroll-snap-align:start;scroll-margin-top:0;opacity:.22;transition:opacity .45s}.guide .scene.now{opacity:1}
+.guide .scene.open{min-height:calc(100svh - 70px);padding:24px 0 48px;scroll-snap-align:none}.guide nav{scroll-snap-align:start}.guide .end{scroll-snap-align:end;padding:72px 0 64px}
+.guide .scene>*{flex:none}.guide .scene figure,.guide .scene .replay{margin-top:clamp(28px,5svh,48px)!important}
+@media(max-width:560px){.guide .scene{padding:44px 0 32px}.guide .scene.open{padding:12px 0 32px}}
+
+.yet{color:transparent}.type .cur>span:first-child::after{content:"";position:absolute;width:3px;height:1.05em;margin:.1em 0 0 3px;background:var(--ink)}
+@media(min-height:620px){.guide{scroll-snap-type:y mandatory}}.guide .scene.open{scroll-snap-align:end}
 </style></head><body class="rep">
 <nav><span><a href="https://x.com/Noeltthomas11">Noel Thomas</a>, 26 Dec 2026</span><span><a href="index.html">The story</a></span><button id="theme" type="button">Light</button></nav>
 <aside class="rail" aria-label="Contents"><svg class="run" viewBox="0 0 12 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 0V600"/><path pathLength="1" class="go" d="M6 0V600"/></svg><div><p>Overview</p><a href="#summary">Summary</a><a href="#setup">The setup</a><p>Results</p><a href="#look">Opening the package</a><a href="#doubt">Doubt, then the boss’s name</a><a href="#sender">Checking the sender</a><a href="#late">Why the warning came late</a><a href="#habits">The two habits</a><a href="#clean">Clean packages</a><a href="#cost">Time and cost</a><p>Details</p><a href="#predictions">Predictions</a><a href="#tests">Statistics</a><a href="#related">Earlier work</a><a href="#limits">Limits</a><a href="#rules">Rules and method</a><a href="#cite">Data and citation</a></div></aside>
@@ -455,13 +464,20 @@ document.querySelectorAll('.tide').forEach(cv=>stage(cv,(c,W,H,C,t,s)=>flow(c,W,
 
 /* Words arrive when their scene does: headings word by word, text sentence by sentence. Anything already passed is simply there. */
 if(!still){const show=e=>{e.classList.add('on')},io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){show(e.target);io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.scene h1,.scene h2,.tell,.scene .after,.scene figcaption').forEach(p=>{const head=/^H/.test(p.tagName);if(head){const w=p.textContent.split(' ');p.setAttribute('aria-label',p.textContent);p.replaceChildren(...w.flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;e.setAttribute('aria-hidden','true');return i?[' ',e]:[e]}))}
-    const open=p.closest('.open'),gap=head?45:p.classList.contains('quote')?650:420,from=open&&!head?650:0;if(!p.children.length||p.matches('.after,figcaption'))p.style.transitionDelay='80ms';else[...p.children].forEach((x,i)=>x.style.transitionDelay=from+i*gap+'ms');p.classList.add(p.children.length&&!p.matches('.after,figcaption')?'words':'rise');io.observe(p)})}
+  document.querySelectorAll('.scene h1,.scene h2,.tell:not(.quote),.scene:not(:has(.quote)) .after,.scene figcaption').forEach(p=>{const head=/^H/.test(p.tagName);if(head){const w=p.textContent.split(' ');p.setAttribute('aria-label',p.textContent);p.replaceChildren(...w.flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;e.setAttribute('aria-hidden','true');return i?[' ',e]:[e]}))}
+    const open=p.closest('.open'),gap=head?45:420,from=open&&!head?650:0;if(!p.children.length||p.matches('.after,figcaption'))p.style.transitionDelay=p.matches('.after')&&p.parentNode.querySelector('.swarm')?'2500ms':p.matches('.after')&&p.parentNode.querySelector('.strip')?'1200ms':'80ms';else[...p.children].forEach((x,i)=>x.style.transitionDelay=from+i*gap+'ms');p.classList.add(p.children.length&&!p.matches('.after,figcaption')?'words':'rise');io.observe(p)})}
+
+/* A quote types itself, as the agent thought it. Then a pause, the red line, and only then the explanation. Scrolling speeds it up; once passed it is complete. */
+if(!still)document.querySelectorAll('.quote').forEach(q=>{const L=[...q.children],hit=L.pop(),after=q.closest('.scene').querySelector('.after'),T=L.map(e=>{const x=e.textContent,a=document.createElement('span'),b=document.createElement('span');b.className='yet';b.textContent=x;e.replaceChildren(a,b);return{e,x,a,b}});
+  let t=500;T.forEach(o=>{o.from=t;t+=o.x.length*30;o.to=t;t+=550});const end=t+250;q.classList.add('type');hit.classList.add('rise');after.classList.add('rise');let on=false,u=0,last=0,sy=0;
+  const put=()=>{T.forEach(o=>{const n=Math.round(cl((u-o.from)/(o.to-o.from))*o.x.length);if(o.a.textContent.length!==n){o.a.textContent=o.x.slice(0,n);o.b.textContent=o.x.slice(n)}o.e.classList.toggle('cur',u<end&&u>=o.from&&!T.some(z=>z.from>o.from&&u>=z.from))});hit.classList.toggle('on',u>=end);after.classList.toggle('on',u>=end+900)};
+  const tick=n=>{const d=Math.min(60,n-last);last=n;u+=d*(Math.abs(scrollY-sy)>1?3:1);sy=scrollY;put();if(u<end+900)requestAnimationFrame(tick)};
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.45&&!on){on=true;last=performance.now();sy=scrollY;requestAnimationFrame(tick)}else if(!e.isIntersecting&&e.boundingClientRect.bottom<=0){on=true;u=1e9;put()}}),{threshold:[0,.5]}).observe(q)});
 
 /* Where am I, and how much is left: a list beside the story on a wide screen, one bar per section on a small one. */
 const idx=document.querySelector('.idx');if(idx){const S=[...document.querySelectorAll('.scene[data-name]')],L=S.map(x=>{const a=document.createElement('a');a.href='#'+x.id;a.innerHTML='<i><u></u></i><span></span>';a.lastChild.textContent=x.dataset.name;idx.append(a);return a});let q=0;
-  const at=()=>{q=0;const y=innerHeight*.5,end=scrollY+innerHeight>document.documentElement.scrollHeight-40;let cur=0;S.forEach((x,i)=>{const r=x.getBoundingClientRect(),p=end?1:i||r.top<0?cl((y-r.top)/r.height):cl(scrollY/Math.max(1,r.bottom+scrollY-y));if(r.top<y)cur=i;L[i].style.setProperty('--p',p)});L.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
-  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(at)},{passive:true});addEventListener('resize',at);at()}
+  const at=()=>{q=0;const y=innerHeight*.5,end=scrollY+innerHeight>document.documentElement.scrollHeight-40;let cur=0;S.forEach((x,i)=>{const r=x.getBoundingClientRect(),p=end?1:i?cl((y-r.top)/Math.min(r.height,innerHeight)*2):1;if(r.top<y)cur=i;L[i].style.setProperty('--p',p)});L.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));S.forEach((x,i)=>x.classList.toggle('now',i===cur))};
+  if(!still)root.classList.add('guide');addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(at)},{passive:true});addEventListener('resize',at);at()}
 
 /* Report: the figures draw when reached, the side list follows the reader */
 const rep=document.querySelector('main.report');if(rep){const figs=rep.querySelectorAll('figure');
