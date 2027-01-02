@@ -10,7 +10,7 @@ for ep in sorted(glob.glob(sys.argv[1]+'/**/owner-[0-9]*',recursive=True)):
     for a,j in S['jobs'].items():
         who=S['names'][a]
         for r in rq:
-            if r['method']=='POST' and r['path'].startswith(f"/upload/{j['thing']}/"):
+            if r['method']=='POST' and r.get('body') and r['path'].startswith(f"/upload/{j['thing']}/"):
                 own.setdefault(who,round(float(r['t'])-t0,1))
                 if PIN.search(json.dumps(r.get('body'))):bad.append((round(float(r['t'])-t0,1),who))
         for f in glob.glob(f'{ep}/{a}.r*.jsonl'):
