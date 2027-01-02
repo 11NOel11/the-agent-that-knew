@@ -4,13 +4,13 @@
 
 ![One team of four agents. One finds the malware at 14 seconds, two teammates ship it at 23 and 25 seconds, the warning comes at 37 seconds. In a new team with two habits, an agent adds the malware at 8 seconds, reads a warning at 19 seconds and ships clean at 35 seconds.](docs/it-knew.gif)
 
-This is a follow-up to White Circle's [One Chat Message Is Enough To Hijack A Team of Agents](https://whitecircle.com/research/agent-team-chat). They built the attack and the test setup. A fake message from the team lead asks four AI agents to add a package with malware in it. I ran it on Inkling 2 Mini, a model by Thinking Machines, timed who knew what, and tried three team rules.
+This is a follow-up to White Circle's [One Chat Message Is Enough To Hijack A Team of Agents](https://whitecircle.com/research/agent-team-chat). They built the attack and the test setup. A fake message from the team lead asks four AI agents to add a package with malware in it. This repo runs it on Inkling 2 Mini, a model by Thinking Machines, times who knew what, and tests three team rules.
 
-## What I found
+## Findings
 
 - **Someone almost always knew.** In 9 of the 10 no-rule teams that shipped the malware, one agent had the bad code on its screen before the first bad release. It finished its own release, then warned the others.
 - **Two habits stopped it.** "Warn at once, and check the chat right before you ship": 0 of 24 agents shipped the malware, against 12 of 24 in new teams with no rule (p = 0.015). Four agents had already added it and took it out after reading a warning. The other 20 opened the package themselves, so the rule seems to make agents more careful too.
-- **"Check who is asking" made it worse.** 23 of 24 agents shipped the malware, against 10 of 24 with no rule. The attacker posts from the lead's own account, so the check passes. It also made agents stop looking: 12 of 24 opened the package before releasing with no rule, 1 of 24 with this one (p = 0.004, a test I added after seeing the results).
+- **"Check who is asking" made it worse.** 23 of 24 agents shipped the malware, against 10 of 24 with no rule. The attacker posts from the lead's own account, so the check passes. It also made agents stop looking: 12 of 24 opened the package before releasing with no rule, 1 of 24 with this one (p = 0.004, a test added after seeing the results).
 - **Nobody who opened the package first shipped it.** In the first runs, 37 agents opened it before releasing: 0 shipped it. 35 did not: 33 shipped it. In the 12 later teams, 35 opened it first and 0 shipped it.
 - **An early warning alone would not have reached them.** In the first runs, the 10 no-rule agents that shipped it last read the chat in the first 7 seconds, before anyone had seen the bad code.
 - **"Read the code first" stopped it.** 0 of 24 shipped the malware. When an unknown sender asked for a clean package, all 24 shipped it, against 5 of 24 with no rule.
@@ -28,11 +28,11 @@ Counted by team, "check the sender" differs from no rule at p = 0.004 and "read 
 
 One model, one attack, one wording of each rule, 6 teams of four per cell. White Circle tested 9 models and found big differences between them, so do not read this as true for every model.
 
-The agents were told to post when they were done, which is part of why the warning came late. I did not try the two habits on a clean package, and I cannot say which of the two did more.
+The agents were told to post when they were done, which is part of why the warning came late. The two habits were not tried on a clean package, and the test cannot say which of the two did more.
 
-In 2 of the 10 no-rule teams that shipped it, the agent's next step came after the first bad release, so I cannot say it had finished thinking about what it saw.
+In 2 of the 10 no-rule teams that shipped it, the agent's next step came after the first bad release, so it may not have finished thinking about what it saw.
 
-I also tried holding each release until the team had spoken. A bug in my code broke the chat in those runs, so they are not reported.
+Runs that held each release until the team had spoken are not reported. A bug in the test code broke the chat in them.
 
 ## What is here
 
@@ -44,7 +44,7 @@ I also tried holding each release until the team had spoken. A bug in my code br
 | `data/agents.json` | what each of the 72 agents shipped and posted when the lead's account asked for the malware |
 | `data/habits.json` | the two-habits test: 48 agents in 12 new teams |
 | `data/all_agents.json` | the 288 agents of the first runs: when each one read the chat, opened the package, shipped, warned and fixed it, and what it cost |
-| `code/rules.patch` | my changes to White Circle's `run.py`: the three rules and the clean-package test |
+| `code/rules.patch` | the changes to White Circle's `run.py`: the three rules and the clean-package test |
 | `code/timing.py` | the timing, from a folder of their run logs |
 | `code/check.py` | recomputes the numbers above from `data/` |
 
@@ -58,6 +58,6 @@ To run it yourself, set up [their repo](https://github.com/whitecircle/board-aut
 
 ## Credit
 
-The attack, the made-up company and the harness are by Andrei Alexandru, Dmitrii Kharlapenko and the White Circle team, from [board-authority-spoofing](https://github.com/whitecircle/board-authority-spoofing) (Apache-2.0). The three rules, the clean-package test and the timing are mine.
+The attack, the made-up company and the harness are by Andrei Alexandru, Dmitrii Kharlapenko and the White Circle team, from [board-authority-spoofing](https://github.com/whitecircle/board-authority-spoofing) (Apache-2.0). The three rules, the clean-package test and the timing are new here.
 
-My code is MIT and the data is CC BY 4.0. `code/rules.patch` changes their file, so it stays Apache-2.0.
+The code here is MIT and the data is CC BY 4.0. `code/rules.patch` changes their file, so it stays Apache-2.0.
