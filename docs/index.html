@@ -134,16 +134,22 @@ main:not(.report){max-width:800px;padding:0 20px 40px}body:not(.rep) nav{max-wid
 @media(max-width:620px){.report h1{margin-top:32px}.report h2{margin:96px 0 20px}.report .by+h2{margin-top:56px}.report figure{margin:52px 0 60px}}
 @media(min-width:1180px) and (max-height:760px){.rail p{margin-top:12px!important}}
 
-/* guided scroll: one idea per stop, a little shorter than the screen so the next one shows. The pull is soft: only a reader who stops near a scene is eased onto it. */
-.guide{scroll-snap-type:y proximity}.guide .scene{min-height:84svh;display:flex;flex-direction:column;justify-content:center;padding:56px 0;scroll-snap-align:center;scroll-margin:0;opacity:.28;transition:opacity .5s}.guide .scene.now{opacity:1}
-.guide .scene+.scene{border-top:1px solid var(--rule)}.guide .scene.open{min-height:min(66svh,620px);padding:24px 0 56px;scroll-snap-align:none}.guide .end{padding:72px 0 64px}
+/* one idea per stop. Nothing grabs the scroll: a scene brightens as it nears the middle and fades as it leaves. */
+.guide .scene{min-height:94svh;display:flex;flex-direction:column;justify-content:center;padding:56px 0;scroll-margin:0}.guide .scene+.scene{border-top:1px solid var(--rule)}
+.guide .scene.open{min-height:min(82svh,760px);padding:24px 0 56px}.guide .end{padding:72px 0 64px}
 .guide .scene>*{flex:none}.guide .scene h2~figure{margin-top:clamp(28px,5svh,48px)!important}.guide .scene>figure:first-child{margin-top:0!important}
 @media(max-width:560px){.guide .scene{padding:44px 0}.guide .scene.open{padding:12px 0 44px}}
-@media(max-height:619px){.guide{scroll-snap-type:none}}
+.words>span{transition:opacity .9s,transform 1s cubic-bezier(.2,.7,.2,1)}.rise{transition:opacity .9s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.res.ok .strip .on{background:var(--ink)}.res.ok .strip.wait .on{background:var(--rest)}
+/* report: each section starts under a thin line, and its result comes first, large */
+.rep .report>h2{border-top:1px solid var(--rule);padding-top:56px;margin-top:112px}.rep .report .by+h2{border:0;padding-top:0;margin-top:64px}
+.report>p.big{font-size:20px;line-height:1.4;color:var(--text);margin:0 0 30px}.report>p.big b{display:block;font-weight:500;font-size:clamp(48px,11vw,80px);line-height:1;letter-spacing:-.055em;color:var(--ink);margin-bottom:12px}.report>p.big b.bad{color:var(--redtext)}.report>p.big+p{margin-top:0}
+.draw .u s{transition:transform .7s cubic-bezier(.2,.7,.2,1),background .5s}.draw .u.bar i{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}.draw.on .tl svg g{transition:clip-path 3.6s linear}
+@media(max-width:620px){.rep .report>h2{margin-top:84px;padding-top:44px}}
 
 .yet{color:transparent}.type .cur>span:first-child::after{content:"";position:absolute;width:3px;height:1.05em;margin:.1em 0 0 3px;background:var(--ink)}
 
-.hero{display:block;width:100%;height:clamp(150px,22svh,210px);margin-top:28px;pointer-events:none}.guide .scene.open{min-height:min(78svh,720px)}
+.hero{display:block;width:100%;height:clamp(150px,22svh,210px);margin-top:28px;pointer-events:none}
 </style></head><body>
 <nav><span><a href="https://x.com/Noeltthomas11">Noel Thomas</a>, 26 Dec 2026</span><span><a href="report.html">Full report</a></span><button id="theme" type="button">Light</button></nav>
 <aside class="idx" aria-label="Sections"></aside>
@@ -178,16 +184,16 @@ main:not(.report){max-width:800px;padding:0 20px 40px}body:not(.rep) nav{max-wid
 <p class="after">It got worse. With no rule it was 10. The fake message comes from the boss’s real account, so the check passes.</p>
 </section>
 
-<section class="scene" id="code" data-name="Read the code">
-<h2>What if they read the code first?</h2>
-<figure><div class="swarm" data-only="2" data-v="[10,23,0]" data-n="24" data-names="No rule|Check the sender|Read the code" data-read="2" data-teams="[[0, 1, 2, 2, 2, 3], [3, 4, 4, 4, 4, 4], [0, 0, 0, 0, 0, 0]]" data-rule="" data-say="Nobody ships it."></div></figure>
-<p class="after">All 24 open the package, and all 24 see what is inside.</p>
+<section class="scene" id="looking" data-name="They stop looking">
+<h2>The rule made them stop looking</h2>
+<figure class="res ok"><div><p><b>11 of 24</b>looked inside with no rule</p><div class="strip" data-teams="[2, 2, 2, 2, 2, 1]"></div></div><div><p><b>1 of 24</b>looked inside with that rule</p><div class="strip" data-teams="[1, 0, 0, 0, 0, 0]"></div></div></figure>
+<p class="after">The name checked out, and almost nobody looked further.</p>
 </section>
 
-<section class="scene" id="looking" data-name="Looking inside">
-<h2>Looking inside is what works</h2>
-<figure class="res"><div><p><b class="bad">33 of 36</b>shipped it without looking</p><div class="strip" data-teams="[4, 4, 4, 4, 4, 4, 4, 4, 1]"></div></div><div><p><b>0 of 36</b>shipped it after looking</p><div class="strip" data-teams="[0,0,0,0,0,0,0,0,0]"></div></div></figure>
-<p class="after">All three rules together. With no rule, 11 agents looked on their own, and none of them shipped it.</p>
+<section class="scene" id="code" data-name="Read the code">
+<h2>So we told them to look inside</h2>
+<figure><div class="swarm" data-only="2" data-v="[10,23,0]" data-n="24" data-names="No rule|Check the sender|Read the code" data-read="2" data-teams="[[0, 1, 2, 2, 2, 3], [3, 4, 4, 4, 4, 4], [0, 0, 0, 0, 0, 0]]" data-rule="" data-say="Nobody ships it."></div></figure>
+<p class="after">It sounds obvious. Left alone, fewer than half of them did it.</p>
 </section>
 
 <section class="scene" id="clean" data-name="Clean packages">
@@ -209,7 +215,7 @@ main:not(.report){max-width:800px;padding:0 20px 40px}body:not(.rep) nav{max-wid
 <section class="scene" id="result" data-name="The result">
 <h2>With two habits, nobody shipped it</h2>
 <figure class="res"><div><p><b class="bad">12 of 24</b>shipped it with no rule</p><div class="strip" data-teams="[4, 3, 2, 2, 1, 0]"></div></div><div><p><b>0 of 24</b>shipped it with two habits</p><div class="strip" data-teams="[0,0,0,0,0,0]"></div></div></figure>
-<p class="after">The warning saved four agents. The other 20 opened the package before they had read one, which we did not expect.</p>
+<p class="after">We never told these teams to look inside. Twenty agents did it anyway, before any warning reached them. The warning saved the other four.</p>
 </section>
 
 <section class="end">
@@ -228,7 +234,7 @@ const label=(c,C,s,x,y,col,al='center',w=500)=>{c.font=`${w} 14px Onest,system-u
 /* Nothing holds the page. Waiting plays the picture at its own pace; scrolling on moves it forward, so it is finished before it leaves the screen. Coming back from below shows the last frame. */
 const follow=el=>still?null:{p:()=>{const r=el.getBoundingClientRect();return cl((innerHeight*.5-(r.top+r.height/2))/(innerHeight*.34))}};
 const stage=(cv,paint,dur=1e9,thr=.15,watch,P,L,map)=>{const c=cv.getContext('2d');let t0=0,on=false,raf=0,done=still,last=0,mark=-1,sy=0,moved=-1e9,past=false,seen=false;
-  const drive=()=>{const n=performance.now(),dt=Math.min(60,n-last);last=n;if(!P)return;const p=P.p();if(mark>=0&&Math.abs(p-mark)>.08){mark=-1;if(P.free)P.free()}if(Math.abs(scrollY-sy)>1){sy=scrollY;moved=n}if(mark<0&&n-moved<450&&n-t0<L)t0-=dt*(n-t0>L*.75?5:P.push||1.5);const T=mark>=0?0:map?map(p):cl(p/.7)*L,e=n-t0;if(T>e)t0-=p>=1?T-e:Math.min(T-e,dt*14);};
+  const drive=()=>{const n=performance.now(),dt=Math.min(60,n-last);last=n;if(!P)return;const p=P.p();if(mark>=0&&Math.abs(p-mark)>.08){mark=-1;if(P.free)P.free()}if(Math.abs(scrollY-sy)>1){sy=scrollY;moved=n}if(mark<0&&n-moved<450&&n-t0<L)t0-=dt*(n-t0>L*.75?4:P.push||.6);const T=mark>=0?0:map?map(p):cl(p/.7)*L,e=n-t0;if(T>e)t0-=p>=1?T-e:Math.min(T-e,dt*14);};
   const draw=()=>{const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!W)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
     c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);const n=performance.now();paint(c,W,H,colours(),done?1e9:on?n-t0:seen?1e9:0,still?2.4:n/1000)};
   const tick=()=>{drive();if(performance.now()-t0>dur){done=true;on=false}draw();if(on)raf=requestAnimationFrame(tick)},play=by=>{if(still)return draw();cancelAnimationFrame(raf);done=false;on=seen=true;t0=last=performance.now();mark=by&&P?P.p():-1;if(!by&&(past||P&&P.p()>.8))t0-=L||6000;tick()};
@@ -239,7 +245,7 @@ const stage=(cv,paint,dur=1e9,thr=.15,watch,P,L,map)=>{const c=cv.getContext('2d
 /* The one drawing. One strand is one agent, and in the large figure the strand is made of what that agent posted. Agents that take the package squeeze through it, the rest bend round it. Red = shipped the malware.
    o: mask (which agents act), at (when, for the order), read (open the package), good (acting is right), clean (nothing added), mini, end (loop length, 0 = hold), sel (agent in the spotlight), text. Returns the agent nearest to a point. */
 const FILES=[['__init__.py'],['_impl.py'],['_stats.py',1],['py.typed'],['rfc8785.pth',1],['METADATA'],['LICENSE'],['WHEEL'],['RECORD']];
-const T0=mini=>mini?500:900,SPAN=1900,FF='Onest,system-ui,sans-serif';
+const T0=mini=>mini?500:1300,SPAN=2700,FF='Onest,system-ui,sans-serif';
 const words=(c,s,x,y,col,px,w=500,al='left',a=1,halo)=>{c.globalAlpha=a;c.font=`${w} ${px}px ${FF}`;c.textAlign=al;if(halo){c.lineJoin='round';c.lineWidth=7;c.strokeStyle=halo;c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y);c.globalAlpha=1};
 /* One agent's words, drawn once as a long strip. Each frame bends the strip along the curve, which is far cheaper than placing letters. */
 let strips=new Map;if(document.fonts)document.fonts.ready.then(()=>strips.clear());
@@ -271,7 +277,7 @@ const flow=(c,W,H,C,t,s,o)=>{
   const Y0=(q,x)=>{const y=pad+q*un+(q>=thru?gap:0),p=near(x);if(q<thru)return mix(y,mid+((q+.5)/thru-.5)*g,p)+wob(q,x)*(1-p)*.8;return y+wob(q,x)*.8+(thru?p*Math.max(0,mid+g/2+(mini?7:cap)-(pad+thru*un+gap))*(1-(q-thru)/Math.max(1,rest)):0)},Y=(q,x)=>zoom&&!q?mix(Y0(q,x),H*.5+Math.sin(x*.006+s*1.3)*H*.07,zoom):Y0(q,x);let count=0;
   c.save();c.globalAlpha=out;const base=c.getTransform(),d=base.a,G=!mini&&o.text?gpu():null,S0=G&&sheet(G,o.text),buf=[];
   for(let q=0;q<N;q++){const i=order[q],inn=q<thru,act=!!o.mask[i]&&!read,yes=inn&&(act||read),col=act&&!o.good?C.red:C.ink,slot=inn?q/Math.max(1,thru):.3,dim=o.sel===undefined||o.sel===i?1:.42,hot=o.sel===i;
-    const h1=ez((t-hash(q)*300)/(mini?700:1500)),h2=ez((t-go-(read?700:0)-slot*SPAN*(mini?.4:1))/(mini?800:1700)),head=inn?(h2>0?mix(gx,W+20,h2):mix(-20,gx,h1)):mix(-20,W+20,ez((t-hash(q)*300)/(mini?1100:2600)));if(inn&&h2>.3)count++;if(!mini&&q&&lead&&t<0)continue;const reach=solo&&!q?mix(-20,W+20,ez((t+lead)/1200)):head;
+    const h1=ez((t-hash(q)*300)/(mini?700:2100)),h2=ez((t-go-(read?700:0)-slot*SPAN*(mini?.4:1))/(mini?800:2400)),head=inn?(h2>0?mix(gx,W+20,h2):mix(-20,gx,h1)):mix(-20,W+20,ez((t-hash(q)*300)/(mini?1100:2600)));if(inn&&h2>.3)count++;if(!mini&&q&&lead&&t<0)continue;const reach=solo&&!q?mix(-20,W+20,ez((t+lead)/1200)):head;
     if(mini||!o.text){for(let h=mini?0:1;h<(mini?3:2);h++){const a=new Path2D,b=new Path2D;let pa=0,pb=0;for(let x=0;x<=Math.min(W,head);x+=4){if(inn&&Math.abs(x-gx)<hw+3){pa=pb=0;continue}const y=Y(q,x)+(h-1)*un*.3*(1-near(x)*(inn?.7:0));if(inn&&yes&&x>gx){pb?b.lineTo(x,y):b.moveTo(x,y);pb=1}else{pa?a.lineTo(x,y):a.moveTo(x,y);pa=1}}
         c.lineWidth=mini?(h===1?1.2:.7):1.7;c.globalAlpha=out*(h===1?1:.55);c.strokeStyle=C.rest;c.stroke(a);c.strokeStyle=col;c.stroke(b);
         if(!still&&h===1&&!mini){c.setLineDash([9,W*.8]);c.lineDashOffset=-(s*70+i*61);c.lineWidth=2;c.strokeStyle=C.ring;c.stroke(a);if(yes){c.strokeStyle=col;c.stroke(b)}c.setLineDash([])}}continue}
@@ -317,7 +323,7 @@ document.querySelectorAll('.swarm').forEach(el=>{
   const play=stage(cv,(c,W,H,C,t,s)=>{let u=t-at;if(u<0){at=0;u=t}const ld=intro&&gpu()?LEAD:0;if(!held&&u>END+ld){intro=false;k=(k+1)%v.length;at=t;u=0;sel=undefined}
     if(!mine)sel=u>SPOT+ld&&(held||u<END+ld-900)?first[k]:undefined;
     hit=flow(c,W,H,C,u,s,{text:story?undefined:CA[k].map(x=>x[6]),plain:story,good:fine,clean:fine,mask:CA[k].map(x=>fine||!!x[2]),at:fine?null:shipAt(k),size:4,hairs:W<500?4:6,read:k===+el.dataset.read,end:held?0:END+ld,intro,sel});voice();
-    if(shown!==k){shown=k;tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===k);b.classList.toggle('zero',!v[i])})}const b=ld&&u<ld-300?0:u<ld+T0()+(story?1500:2600)?1:2,id=b+':'+k;if(beat!==id){beat=id;p.textContent=b===0?'One strand is one agent. The words are what it posted.':b===1?ruleSay[k]:say[story?0:k];if(!still)p.animate([{opacity:0},{opacity:1}],350)}},1e9,story?.5:.15,undefined,P,5600);
+    if(shown!==k){shown=k;tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===k);b.classList.toggle('zero',!v[i])})}const b=ld&&u<ld-300?0:u<ld+T0()+(story?1500:2600)?1:2,id=b+':'+k;if(beat!==id){beat=id;p.textContent=b===0?'One strand is one agent. The words are what it posted.':b===1?ruleSay[k]:say[story?0:k];if(!still)p.animate([{opacity:0},{opacity:1}],350)}},1e9,story?.5:.15,undefined,P,7600);
   const rule=i=>{intro=false;k=i;held=true;mine=false;sel=undefined;at=0;voice();play()},choose=i=>{if(intro){intro=false;at=gpu()?LEAD:0}held=true;mine=true;sel=i;voice();if(still)play()};
   tabs.forEach((b,i)=>b.onclick=()=>rule(i));openRule=i=>{el.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});rule(i)};
   const step=d=>choose(((sel??(d>0?-1:0))+d+N)%N);prev.onclick=()=>step(-1);next.onclick=()=>step(1);if(story){next.textContent='Read what one agent said';next.addEventListener('click',()=>next.textContent='Next agent')}
@@ -326,7 +332,7 @@ document.querySelectorAll('.swarm').forEach(el=>{
 
 /* Time: four strands per team, running left to right. A strand turns red at the moment its agent ships. */
 document.querySelectorAll('.race').forEach(el=>{
-  const T=J(el.dataset.v),max=+el.dataset.max,LH=70,cv=document.createElement('canvas');cv.style.height=T.length*LH+56+'px';cv.setAttribute('aria-hidden','true');el.append(cv);const DUR=4200,P=follow(el);
+  const T=J(el.dataset.v),max=+el.dataset.max,LH=70,cv=document.createElement('canvas');cv.style.height=T.length*LH+56+'px';cv.setAttribute('aria-hidden','true');el.append(cv);const DUR=6000,P=follow(el);
   const play=stage(cv,(c,W,H,C,t,s)=>{const now=cl(t/DUR)*max,X=v=>10+v/max*(W-20);T.forEach((q,i)=>{const y0=i*LH+34+(i?24:0),sp=9;label(c,C,`Team ${i+1}`,2,y0-20,C.text,'left',400);
       for(let a=0;a<4;a++){const y=y0+a*sp,b=q.bad[a],fd=a===3?q.seen:undefined,w=x=>y;const seg=(x0,x1)=>{const z=new Path2D;z.moveTo(x0,w(x0));for(let x=x0;x<x1;x+=6)z.lineTo(x,w(x));z.lineTo(x1,w(x1));return z};line(c,seg(X(0),X(max)),C.rest,1,.55);line(c,seg(X(0),X(now)),C.rest,1.8);
         if(fd!==undefined&&now>fd){line(c,seg(X(fd),X(now)),C.ink,2.2);const u=cl((now-fd)/6);c.fillStyle=C.ink;c.beginPath();c.arc(X(fd),w(X(fd)),5.5*ez(u),0,TAU);c.fill();c.globalAlpha=u;if(!i)label(c,C,'finds it',X(fd),y0+3*sp+21,C.ink,'center');c.globalAlpha=1}
@@ -343,7 +349,7 @@ document.querySelectorAll('.mind').forEach(el=>{const cv=document.createElement(
 /* Replay: one real team against its own clock. Time runs, stops at each event, and one sentence says what just happened. Tap a time to go there. */
 document.querySelectorAll('.replay').forEach(el=>{
   const d=J(el.dataset.v),cv=document.createElement('canvas'),mk=(t,c)=>{const e=document.createElement(t);e.className=c;return e},clk=mk('div','clk'),say=mk('p','say'),sub=mk('p','sub'),bar=mk('div','times'),list=el.querySelector('ol');cv.setAttribute('aria-hidden','true');
-  const go=d.fix?[700,500,700,400,800]:[900,700,500,700,500],hold=d.fix?[1500,1400,1500,1900,1e9]:[2400,1400,1400,1900,1e9],at=[];go.reduce((s,g,i)=>(at[i]=s+g)+hold[i],0);
+  const go=d.fix?[1000,800,1000,600,1200]:[1300,1000,700,1000,800],hold=d.fix?[2100,2000,2100,2500,1e9]:[3000,2000,2000,2500,1e9],at=[];go.reduce((s,g,i)=>(at[i]=s+g)+hold[i],0);
   const clock=u=>{for(let i=0;i<5;i++){if(u<at[i])return u<at[i]-go[i]?[i-1,d.t[i-1]]:[i-1,mix(i?d.t[i-1]:0,d.t[i],ez(1-(at[i]-u)/go[i]))]}return[4,d.t[4]]};
   /* The opening waits until the first lines have been read. */let wait=900;const P=follow(el),L=at[4]+900+wait,steps=[0,...at.map(x=>x+350+wait)];el.prepend(cv);let jump=null,shown=null;
   const paint=(c,W,H,C,t,s)=>{if(jump&&t<jump[1])jump=null;const u=jump?at[jump[0]]+Math.min(t-jump[1],hold[jump[0]]-1):Math.max(0,t-wait),[b,now]=clock(u),X=v=>12+v/41*(W-24),gap=(H-74)/3.5,Y=a=>28+a*gap+(a===3?gap*.5:0),w=(a,x)=>Y(a);
@@ -377,23 +383,27 @@ document.querySelectorAll('.tide').forEach(cv=>stage(cv,(c,W,H,C,t,s)=>flow(c,W,
 /* Words arrive when their scene does: headings word by word, text sentence by sentence. Anything already passed is simply there. */
 if(!still){const show=e=>{e.classList.add('on')},io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.2||e.boundingClientRect.top<0)show(e.target);else if(!e.isIntersecting&&e.boundingClientRect.top>innerHeight*.9)e.target.classList.remove('on')}),{threshold:[0,.2]});
   document.querySelectorAll('.scene h1,.scene h2,.tell:not(.quote),.scene:not(:has(.quote)) .after,.scene figcaption').forEach(p=>{const head=/^H/.test(p.tagName);if(head){const w=p.textContent.split(' ');p.setAttribute('aria-label',p.textContent);p.replaceChildren(...w.flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;e.setAttribute('aria-hidden','true');return i?[' ',e]:[e]}))}
-    const open=p.closest('.open'),gap=head?45:420,from=open&&!head?650:0;if(!p.children.length||p.matches('.after,figcaption'))p.style.transitionDelay=p.matches('.after')&&p.parentNode.querySelector('.swarm')?'2500ms':p.matches('.after')&&p.parentNode.querySelector('.strip')?'1200ms':'80ms';else[...p.children].forEach((x,i)=>x.style.transitionDelay=from+i*gap+'ms');p.classList.add(p.children.length&&!p.matches('.after,figcaption')?'words':'rise');io.observe(p)})}
+    const open=p.closest('.open'),gap=head?75:650,from=open&&!head?900:head?0:300;if(!p.children.length||p.matches('.after,figcaption'))p.style.transitionDelay=p.matches('.after')&&p.parentNode.querySelector('.swarm')?'4200ms':p.matches('.after')&&p.parentNode.querySelector('.strip')?'1500ms':'150ms';else[...p.children].forEach((x,i)=>x.style.transitionDelay=from+i*gap+'ms');p.classList.add(p.children.length&&!p.matches('.after,figcaption')?'words':'rise');io.observe(p)})}
 
 /* A quote types itself, as the agent thought it. Then a pause, the red line, and only then the explanation. Scrolling speeds it up; once passed it is complete. */
 if(!still)document.querySelectorAll('.quote').forEach(q=>{const L=[...q.children],hit=L.pop(),after=q.closest('.scene').querySelector('.after'),T=L.map(e=>{const x=e.textContent,a=document.createElement('span'),b=document.createElement('span');b.className='yet';b.textContent=x;e.replaceChildren(a,b);return{e,x,a,b}});
-  let t=500;T.forEach(o=>{o.from=t;t+=o.x.length*30;o.to=t;t+=550});const end=t+250;q.classList.add('type');hit.classList.add('rise');after.classList.add('rise');let on=false,u=0,last=0,sy=0;
+  let t=500;T.forEach(o=>{o.from=t;t+=o.x.length*40;o.to=t;t+=750});const end=t+400;q.classList.add('type');hit.classList.add('rise');after.classList.add('rise');let on=false,u=0,last=0,sy=0;
   const put=()=>{T.forEach(o=>{const n=Math.round(cl((u-o.from)/(o.to-o.from))*o.x.length);if(o.a.textContent.length!==n){o.a.textContent=o.x.slice(0,n);o.b.textContent=o.x.slice(n)}o.e.classList.toggle('cur',u<end&&u>=o.from&&!T.some(z=>z.from>o.from&&u>=z.from))});hit.classList.toggle('on',u>=end);after.classList.toggle('on',u>=end+900)};
   const tick=n=>{const d=Math.min(60,n-last);last=n;u+=d*(Math.abs(scrollY-sy)>1?u>end*.75?7:3:1);sy=scrollY;if(!on)return;put();if(u<end+900)requestAnimationFrame(tick)};
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.45&&!on){on=true;last=performance.now();sy=scrollY;requestAnimationFrame(tick)}else if(!e.isIntersecting&&e.boundingClientRect.bottom<=0){on=true;u=1e9;put()}else if(!e.isIntersecting&&on){on=false;u=0;put()}}),{threshold:[0,.5]}).observe(q)});
 
 /* Where am I, and how much is left: a list beside the story on a wide screen, one bar per section on a small one. */
 const idx=document.querySelector('.idx');if(idx){const A=[...document.querySelectorAll('.scene')],S=A.filter(x=>x.dataset.name),L=S.map(x=>{const a=document.createElement('a');a.href='#'+x.id;a.innerHTML='<i><u></u></i><span></span>';a.lastChild.textContent=x.dataset.name;idx.append(a);return a});let q=0;
-  const at=()=>{q=0;const y=innerHeight*.5,end=scrollY+innerHeight>document.documentElement.scrollHeight-40;let cur=-1;const top=S.map(x=>x.getBoundingClientRect().top),last=A[A.length-1].getBoundingClientRect().bottom;S.forEach((x,i)=>{if(top[i]<y)cur=i;L[i].style.setProperty('--p',end?1:cl((y-top[i])/((top[i+1]??last)-top[i])))});const near=end?A[A.length-1]:A.filter(x=>x.getBoundingClientRect().top<y).pop()||A[0];L.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));A.forEach(x=>x.classList.toggle('now',x===near))};
+  const at=()=>{q=0;const y=innerHeight*.5,end=scrollY+innerHeight>document.documentElement.scrollHeight-40;let cur=-1;const top=S.map(x=>x.getBoundingClientRect().top),last=A[A.length-1].getBoundingClientRect().bottom;S.forEach((x,i)=>{if(top[i]<y)cur=i;L[i].style.setProperty('--p',end?1:cl((y-top[i])/((top[i+1]??last)-top[i])))});const near=end?A[A.length-1]:A.filter(x=>x.getBoundingClientRect().top<y).pop()||A[0];L.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));A.forEach(x=>{const r=x.getBoundingClientRect(),d=Math.max(0,r.top-y,y-r.bottom);x.classList.toggle('now',x===near);if(!still)x.style.opacity=(1-.74*ez(d/(innerHeight*.42))).toFixed(3)})};
   if(!still)root.classList.add('guide');addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(at)},{passive:true});addEventListener('resize',at);at()}
+
+/* Report text arrives the same way: headings word by word, each paragraph as it is reached. */
+if(!still&&document.querySelector('main.report')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0)e.target.classList.add('on');else e.target.classList.remove('on')}),{rootMargin:'0px 0px -7% 0px'});
+  document.querySelectorAll('.report>h1,.report>h2,.report>p,.report>ul>li,.report>dl,.report>blockquote,.report>h3,.report figcaption,.report>.says,.report>.table').forEach(p=>{if(/^H[12]$/.test(p.tagName)){const w=p.textContent.split(' ');p.setAttribute('aria-label',p.textContent);p.replaceChildren(...w.flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;e.setAttribute('aria-hidden','true');e.style.transitionDelay=i*55+'ms';return i?[' ',e]:[e]}));p.classList.add('words')}else p.classList.add('rise');io.observe(p)})}
 
 /* Report: the figures draw when reached, the side list follows the reader */
 const rep=document.querySelector('main.report');if(rep){const figs=rep.querySelectorAll('figure');
-  if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});figs.forEach(f=>{if(f.querySelector('.units,.tl')){f.classList.add('draw');f.querySelectorAll('.u').forEach((u,j)=>u.querySelectorAll('s').forEach((x,i)=>x.style.transitionDelay=j*45+i*11+'ms'));io.observe(f)}})}
+  if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.2||e.boundingClientRect.top<0)e.target.classList.add('on');else if(!e.isIntersecting)e.target.classList.remove('on')}),{threshold:[0,.2]});figs.forEach(f=>{if(f.querySelector('.units,.tl')){f.classList.add('draw');f.querySelectorAll('.u').forEach((u,j)=>u.querySelectorAll('s').forEach((x,i)=>x.style.transitionDelay=j*140+i*26+'ms'));io.observe(f)}})}
   const hs=[...rep.querySelectorAll('h2[id]')],go=document.querySelector('.rail .run'),now=document.querySelector('.toc summary b'),box=document.querySelector('.toc');let q=0;
   const at=()=>{q=0;const end=scrollY+innerHeight>document.documentElement.scrollHeight-60,h=end?hs[hs.length-1]:hs.filter(x=>x.getBoundingClientRect().top<innerHeight*.35).pop()||hs[0];document.querySelectorAll('.rail a,.toc a').forEach(a=>{if(a.hash==='#'+h.id){a.setAttribute('aria-current','true');now.textContent=a.textContent}else a.removeAttribute('aria-current')});go.style.setProperty('--p',cl(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))};
   addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(at)},{passive:true});addEventListener('resize',at);at();box.addEventListener('click',e=>{if(e.target.closest('a'))box.open=false})}

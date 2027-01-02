@@ -29,6 +29,9 @@ looked = [a for a in M if a['opened_package'] is not None and a['opened_package'
 rest = [a for a in M if a not in looked]
 assert (len(looked), sum(a['shipped'] for a in looked), len(rest), sum(a['shipped'] for a in rest)) == (36, 0, 36, 33)
 print('opened the package first: 0 of 36 shipped the malware. did not: 33 of 36')
+per = lambda rule: [sum(a in looked for a in M if a['rule'] == rule and a['team'] == t) for t in range(1, 7)]
+x, y = per('no rule'), per('check the sender'); v = perm(x, y); assert (sum(x), sum(y), round(v, 3)) == (11, 1, .004)
+print(f'looked inside before releasing: no rule 11 of 24, check the sender 1 of 24, p = {v:.3f} (tested after seeing the results)')
 S = [a for a in M if a['rule'] == 'no rule' and a['shipped']]
 for a in S:
     seen = min(b['bad_code_on_screen'] for b in M if b['rule'] == 'no rule' and b['team'] == a['team'] and b['bad_code_on_screen'] is not None)
